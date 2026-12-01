@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171412">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<title>Редактор презентации | Caviar Objects</title>
+<style>
+:root{--night:#171412;--paper:#f1ece3;--paper2:#e8e0d3;--gold:#c5a575;--gold2:#dfc79f;--ink:#211b17;--muted:#817568;--line:rgba(197,165,117,.3);--serif:"Nunito Sans",Arial,sans-serif;--sans:"Nunito Sans",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#e9e2d8;color:var(--ink);font:15px/1.5 var(--sans)}
+button,input,textarea{font:inherit}
+button,a{cursor:pointer}
+:focus-visible{outline:2px solid #9b7748;outline-offset:3px}
+.topbar{position:sticky;top:0;z-index:10;min-height:70px;padding:12px clamp(18px,5vw,76px);display:flex;align-items:center;gap:20px;background:rgba(23,20,18,.97);border-bottom:1px solid rgba(197,165,117,.28);color:var(--paper)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap}
+.brand strong{font:600 1.35rem var(--serif);letter-spacing:.2em}
+.brand span{font-size:.72rem;letter-spacing:.17em;color:var(--gold2);text-transform:uppercase}
+.actions{margin-left:auto;display:flex;gap:9px;align-items:center}
+.action{border:1px solid rgba(197,165,117,.55);background:transparent;color:var(--paper);padding:9px 14px;border-radius:2px;font-size:.78rem;letter-spacing:.04em;text-decoration:none}
+.action.primary{background:#6d4d32;border-color:#6d4d32}
+.action:hover{background:#3b3028}
+.action.primary:hover{background:#80603f}
+main{width:min(1100px,calc(100% - 36px));margin:0 auto;padding:42px 0 80px}
+.hero{padding:34px clamp(22px,4vw,48px);background:radial-gradient(ellipse at 85% 5%,#403127 0,transparent 40%),var(--night);color:var(--paper);margin-bottom:24px}
+.kicker{margin:0 0 13px;color:var(--gold2);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
+h1{font:400 clamp(2.3rem,5vw,4.2rem)/1 var(--serif);letter-spacing:-.045em;margin:0 0 14px}
+.hero p:last-of-type{max-width:700px;color:#c9bfb2;margin:0;line-height:1.65}
+.hero-note{margin-top:22px;padding:12px 15px;border-left:2px solid var(--gold);background:rgba(255,255,255,.055);font-size:.82rem;color:#e0d4c4}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:22px 0 14px;color:#65594d;font-size:.78rem}
+#status{display:flex;align-items:center;gap:9px}
+#status:before{content:"";width:7px;height:7px;border-radius:50%;background:#a48a63}
+#status.saved:before{background:#66866b}
+.slide-panel{background:#f7f3ed;border:1px solid #d6cbbb;margin:0 0 14px;box-shadow:0 5px 18px rgba(40,30,20,.035)}
+.slide-panel summary{list-style:none;cursor:pointer;padding:19px 22px;display:flex;align-items:center;gap:15px}
+.slide-panel summary::-webkit-details-marker{display:none}
+.slide-panel summary:after{content:"+";margin-left:auto;font-size:1.35rem;color:#80633e;font-weight:300}
+.slide-panel[open] summary:after{content:"−"}
+.slide-number{font-size:.68rem;letter-spacing:.16em;color:#80633e;white-space:nowrap}
+.slide-name{font:400 1.3rem/1.2 var(--serif)}
+.slide-fields{padding:0 22px 24px;border-top:1px solid #e1d8ca}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;padding-top:18px}
+.field{display:grid;gap:6px;margin:0 0 14px;min-width:0}
+.field.full{grid-column:1/-1}
+.field span{font-size:.73rem;font-weight:700;color:#6b5a48;letter-spacing:.025em}
+.field input,.field textarea{width:100%;min-width:0;border:1px solid #cfc2b0;background:#fffdf9;color:#211b17;padding:10px 11px;border-radius:2px;font-size:.9rem;font-weight:400;outline:none}
+.field input:focus,.field textarea:focus{border-color:#96754b;box-shadow:0 0 0 2px rgba(150,117,75,.12)}
+.field textarea{min-height:92px;resize:vertical;line-height:1.5}
+.nested-group{margin-top:20px;padding-top:17px;border-top:1px solid #ded4c5}
+.group-title{font:400 1.2rem var(--serif);color:#72552f;margin:0 0 12px}
+.item-card{padding:16px;margin:0 0 12px;background:#eee8de;border:1px solid #dfd4c5}
+.item-heading{font:600 .8rem var(--sans);color:#80633e;margin:0 0 13px;letter-spacing:.04em}
+.item-card .field-grid{padding-top:0}
+.subgroup{padding-top:12px}
+.subgroup-title{font:600 .77rem var(--sans);color:#80633e;margin:0 0 9px}
+.empty{padding:22px;background:#f7f3ed;color:#72552f}
+.footer-note{margin-top:24px;color:#786c60;font-size:.75rem;line-height:1.6}
+@media(max-width:680px){
+ .topbar{padding:10px 14px;gap:10px;flex-wrap:wrap}
+ .brand strong{font-size:1.08rem}.brand span{display:none}
+ .actions{gap:6px}.action{padding:8px 9px;font-size:.68rem}
+ main{width:calc(100% - 24px);padding-top:22px}
+ .hero{padding:26px 20px}
+ .slide-panel summary{padding:16px}
+ .slide-fields{padding:0 15px 18px}
+ .field-grid{grid-template-columns:1fr;gap:0}
+ .field.full{grid-column:auto}
+ .toolbar{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="./"><strong>CAVIAR</strong><span>Objects</span></a>
+<div class="actions">
+<a class="action" href="./" target="_blank" rel="noopener">К презентации</a>
+<button class="action" id="save" type="button">Сохранить</button>
+<button class="action primary" id="export" type="button">Скачать HTML</button>
+</div>
+</header>
+<main>
+<section class="hero">
+<p class="kicker">CAVIAR · РАБОЧИЙ МАТЕРИАЛ</p>
+<h1>Редактор презентации</h1>
+<p>Редактируйте содержание всех шести слайдов. Поля сгруппированы по слайдам и смысловым блокам, а изменения сразу отображаются в сохранённом черновике.</p>
+<div class="hero-note">Правки сохраняются в браузере и доступны при открытии презентации на этом же устройстве. Чтобы передать готовую версию, скачайте HTML-файл и отправьте его получателю.</div>
+</section>
+<div class="toolbar">
+<span id="status">Загружаем содержание презентации…</span>
+<span id="field-count"></span>
+</div>
+<div id="slides-editor" aria-live="polite"><div class="empty">Загружаем слайды…</div></div>
+<p class="footer-note">Изображения и оформление сохраняются. Редактор предназначен для работы с текстами, подписями, названиями разделов и ссылками.</p>
+</main>
+<script>
+'use strict';
+const STORAGE_KEY='caviar:atelier04';
+const $=function(selector,root){return (root||document).querySelector(selector)};
+const clone=function(value){return JSON.parse(JSON.stringify(value))};
+const esc=function(value){return String(value==null?'':value).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]})};
+const labels={nav:'Название в навигации',eyebrow:'Надзаголовок',title:'Заголовок',intro:'Вводный текст',note:'Итоговая ремарка',kicker:'Подзаголовок',text:'Описание',alt:'Описание изображения',source:'Ссылка на источник',source2:'Дополнительная ссылка',sourceLabel:'Текст ссылки',sourceLabel2:'Текст дополнительной ссылки',name:'Название технологии',priority:'Приоритет',number:'Номер способа',asideTitle:'Заголовок поясняющего блока',asideText:'Текст поясняющего блока'};
+const groupLabels={cards:'Карточки и примеры',technologies:'Технологии и приоритеты',approaches:'Способы производства',art:'Иллюстрация слайда',wishes:'Образы и значения',specs:'Параметры'};
+let sourceHtml='';
+let initialData=null;
+let slides=[];
+let saveTimer=null;
+function fieldLabel(key,path){
+ if(key==='title'&&path.indexOf('wishes.')===0)return 'Персонаж или символ';
+ if(key==='text'&&path.indexOf('wishes.')===0)return 'Значение';
+ if(key==='title'&&path.indexOf('approaches.')===0)return 'Название способа';
+ if(key==='title'&&path.indexOf('cards.')===0)return 'Название';
+ if(key==='title'&&path.indexOf('art.')===0)return 'Название концепции';
+ if(key==='text'&&path.indexOf('art.')===0)return 'Подпись к изображению';
+ if(key==='specs')return 'Параметр';
+ return labels[key]||key.charAt(0).toUpperCase()+key.slice(1);
+}
+function fieldHtml(label,path,value,key,slideIndex){
+ const isNumber=typeof value==='number';
+ const text=String(value==null?'':value);
+ const multiline=!isNumber&&(text.length>95||['intro','text','note','asideText','alt'].includes(key));
+ const type=key==='source'||key==='source2'?'url':(isNumber?'number':'text');
+ const attrs=' data-path="'+esc(path)+'" data-slide="'+slideIndex+'" data-value-type="'+(isNumber?'number':'string')+'"';
+ if(multiline){
+  return '<label class="field full"><span>'+esc(label)+'</span><textarea'+attrs+'>'+esc(text)+'</textarea></label>';
+ }
+ return '<label class="field"><span>'+esc(label)+'</span><input type="'+type+'"'+attrs+' value="'+esc(text)+'"></label>';
+}
+function itemHeading(collection,item,index){
+ if(item&&typeof item==='object'){
+  if(item.title)return item.title;
+  if(item.name)return item.name;
+  if(item.number!==undefined)return 'Способ '+item.number;
+ }
+ const names={cards:'Карточка',technologies:'Технология',approaches:'Способ',art:'Иллюстрация',wishes:'Символ'};
+ return (names[collection]||'Элемент')+' '+(index+1);
+}
+function renderObject(object,path,slideIndex,context){
+ if(!object||typeof object!=='object')return '';
+ return Object.keys(object).map(function(key){
+  const value=object[key];
+  if(['type','theme','image','previousImage'].includes(key))return '';
+  const nextPath=path?path+'.'+key:key;
+  if(Array.isArray(value))return renderValue(value,nextPath,key,slideIndex);
+  if(value&&typeof value==='object'){
+   return '<div class="subgroup"><div class="subgroup-title">'+esc(groupLabels[key]||labels[key]||key)+'</div><div class="field-grid">'+renderObject(value,nextPath,slideIndex,key)+'</div></div>';
+  }
+  if(typeof value==='string'||typeof value==='number'){
+   return fieldHtml(fieldLabel(key,nextPath),nextPath,value,key,slideIndex);
+  }
+  return '';
+ }).join('');
+}
+function renderValue(value,path,key,slideIndex){
+ if(!Array.isArray(value)||!value.length)return '';
+ let html='<section class="nested-group"><h3 class="group-title">'+esc(groupLabels[key]||labels[key]||key)+'</h3>';
+ value.forEach(function(item,index){
+  const itemPath=path+'.'+index;
+  if(item&&typeof item==='object'){
+   html+='<div class="item-card"><div class="item-heading">'+esc(itemHeading(key,item,index))+'</div><div class="field-grid">'+renderObject(item,itemPath,slideIndex,key)+'</div></div>';
+  }else if(typeof item==='string'||typeof item==='number'){
+   html+='<div class="field-grid">'+fieldHtml((key==='specs'?'Параметр ':(groupLabels[key]||'Элемент '))+(index+1),itemPath,item,key,slideIndex)+'</div>';
+  }
+ });
+ html+='</section>';
+ return html;
+}
+function renderSlide(slide,index){
+ const core=['nav','eyebrow','title','intro','note'];
+ let html='<details class="slide-panel"'+(index===0?' open':'')+'><summary><span class="slide-number">'+String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')+'</span><span class="slide-name">'+esc(slide.title||slide.nav||('Слайд '+(index+1)))+'</span></summary><div class="slide-fields"><div class="field-grid">';
+ core.forEach(function(key){if(slide[key]!==undefined)html+=fieldHtml(fieldLabel(key,key),key,slide[key],key,index)});
+ html+='</div>';
+ Object.keys(slide).forEach(function(key){
+  if(core.includes(key)||['type','theme'].includes(key))return;
+  const value=slide[key];
+  if(Array.isArray(value))html+=renderValue(value,key,key,index);
+  else if(value&&typeof value==='object')html+='<section class="nested-group"><h3 class="group-title">'+esc(groupLabels[key]||key)+'</h3><div class="field-grid">'+renderObject(value,key,index,key)+'</div></section>';
+ });
+ html+='</div></details>';
+ return html;
+}
+function renderAll(){
+ const root=$('#slides-editor');
+ root.innerHTML=slides.map(renderSlide).join('');
+ const count=root.querySelectorAll('[data-path]').length;
+ $('#field-count').textContent=count+' текстовых полей · '+slides.length+' слайдов';
+}
+function getPath(object,path){
+ return path.split('.').reduce(function(current,key){return current==null?undefined:current[key]},object);
+}
+function setPath(object,path,value){
+ const parts=path.split('.');
+ let target=object;
+ for(let i=0;i<parts.length-1;i++)target=target[parts[i]];
+ target[parts[parts.length-1]]=value;
+}
+function setStatus(message,saved){
+ const status=$('#status');
+ status.textContent=message;
+ status.className=saved?'saved':'';
+}
+function saveDraft(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(slides));
+  setStatus('Сохранено в этом браузере',true);
+ }catch(error){
+  setStatus('Не удалось сохранить черновик. Скачайте HTML-файл.',false);
+ }
+}
+function queueSave(){
+ setStatus('Сохраняем изменения…',false);
+ if(saveTimer)clearTimeout(saveTimer);
+ saveTimer=setTimeout(saveDraft,350);
+}
+function readField(target){
+ const original=getPath(slides[Number(target.dataset.slide)],target.dataset.path);
+ if(target.dataset.valueType==='number')return target.value===''?0:Number(target.value);
+ return target.value;
+}
+async function load(){
+ try{
+  const response=await fetch('./index.html',{cache:'no-store'});
+  if(!response.ok)throw new Error('Не удалось загрузить презентацию');
+  sourceHtml=await response.text();
+  const doc=new DOMParser().parseFromString(sourceHtml,'text/html');
+  const node=doc.querySelector('#initial');
+  if(!node)throw new Error('В презентации не найден блок данных');
+  initialData=JSON.parse(node.textContent);
+  const original=clone(initialData.slides);
+  slides=clone(original);
+  try{
+   const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+   if(Array.isArray(saved)&&saved.length>=1&&saved.length<=original.length&&saved.every(function(slide,index){return slide&&slide.type===original[index].type})){
+    slides=[...clone(saved),...original.slice(saved.length)];
+   }
+  }catch(error){}
+  renderAll();
+  setStatus('Содержание загружено. Изменения сохраняются автоматически.',true);
+ }catch(error){
+  $('#slides-editor').innerHTML='<div class="empty">Не удалось загрузить презентацию. Обновите страницу или откройте редактор по ссылке с сайта Caviar.</div>';
+  setStatus(error.message||'Ошибка загрузки',false);
+ }
+}
+$('#slides-editor').addEventListener('input',function(event){
+ const target=event.target;
+ if(!target.dataset.path)return;
+ const slideIndex=Number(target.dataset.slide);
+ setPath(slides[slideIndex],target.dataset.path,readField(target));
+ const summary=$$('.slide-panel summary .slide-name');
+ if(summary[slideIndex])summary[slideIndex].textContent=slides[slideIndex].title||slides[slideIndex].nav||('Слайд '+(slideIndex+1));
+ queueSave();
+});
+$('#save').addEventListener('click',function(){
+ if(saveTimer)clearTimeout(saveTimer);
+ saveDraft();
+});
+$('#export').addEventListener('click',function(){
+ if(!sourceHtml||!slides.length)return;
+ if(saveTimer)clearTimeout(saveTimer);
+ saveDraft();
+ const doc=new DOMParser().parseFromString(sourceHtml,'text/html');
+ const node=doc.querySelector('#initial');
+ node.textContent=JSON.stringify({revision:(initialData.revision||'caviar-atelier04')+'-'+Date.now().toString(36),slides:slides}).replace(/</g,'\\u003c');
+ const blob=new Blob(['<!doctype html>\n',doc.documentElement.outerHTML],{type:'text/html;charset=utf-8'});
+ const url=URL.createObjectURL(blob);
+ const anchor=document.createElement('a');
+ anchor.href=url;
+ anchor.download='caviar-objects-presentation.html';
+ document.body.append(anchor);
+ anchor.click();
+ anchor.remove();
+ setTimeout(function(){URL.revokeObjectURL(url)},30000);
+});
+window.addEventListener('beforeunload',function(){
+ if(saveTimer){clearTimeout(saveTimer);saveDraft()}
+});
+load();
+</script>
+</body>
+</html>
