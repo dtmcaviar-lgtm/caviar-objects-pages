@@ -329,7 +329,7 @@ function openEditor(){
  renderEditor();
  if(!dialog.open)dialog.showModal();
 }
-$('#open-editor').addEventListener('click',openEditor);
+$('#open-editor').addEventListener('click',function(){window.location.href='editor.html'});
 $('#close-editor').addEventListener('click',function(){$('#editor').close()});
 $('#slide-choice').addEventListener('change',function(e){editing=Number(e.target.value);renderEditor()});
 $('#editor-content').addEventListener('input',function(e){
