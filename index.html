@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
-<title>Caviar Objects | Разработка коллекционных объектов</title>
+<title>Caviar | Разработка коллекционных объектов</title>
 <style>
 :root{--ink:#211b17;--night:#171412;--wine:#321b20;--paper:#f1ece3;--paper2:#e8e0d3;--gold:#c5a575;--gold2:#dfc79f;--muted:#8f8376;--line:rgba(197,165,117,.35);--serif:"Nunito Sans",Arial,sans-serif;--sans:"Nunito Sans",Arial,sans-serif}
 *{box-sizing:border-box}
@@ -38,7 +38,7 @@ nav a[aria-current=true]{color:var(--gold2);border-color:var(--gold)}
 .head{max-width:880px}
 h1,h2{font:400 clamp(2.8rem,5.6vw,5.9rem)/.98 var(--serif);letter-spacing:-.055em;margin:0 0 18px;max-width:13ch;text-wrap:balance}
 .intro{max-width:68ch;margin:0;color:inherit;opacity:.8;font-size:clamp(.98rem,1.2vw,1.12rem);line-height:1.65}
-.ref-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ref-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ref-card,.blank-card,.method-card{min-width:0}
 .ref-card{background:rgba(255,255,255,.045);border:1px solid rgba(197,165,117,.2);padding:10px}
 .ref-card figure,.blank-card figure,.method-card figure{margin:0;overflow:hidden;background:#cfc5b7}
@@ -114,7 +114,7 @@ dialog::backdrop{background:#090807a8}
 </head>
 <body>
 <header>
-<a class="brand" href="#step-1"><strong>CAVIAR</strong><span>Objects</span></a>
+<a class="brand" href="#step-1"><strong>CAVIAR</strong></a>
 <nav id="navigation" aria-label="Этапы проекта"></nav>
 <button class="editor-open" id="open-editor" type="button">Редактор</button>
 </header>
@@ -128,68 +128,13 @@ dialog::backdrop{background:#090807a8}
 </div>
 <div class="panel-foot"><p id="editor-status" role="status">Правки сохраняются автоматически</p><button class="download" id="download-html" type="button">Скачать HTML</button></div>
 </dialog>
-<script id="initial" type="application/json">{
-"revision":"atelier02",
-"slides":[
-{
-"type":"references","nav":"Аналоги","eyebrow":"01 / ИССЛЕДОВАНИЕ","theme":"dark",
-"title":"Смотрим люксовые аналоги",
-"intro":"Изучаем, как традиционные формы и узнаваемые предметы становятся коллекционными объектами благодаря материалам, ювелирной отделке и качеству исполнения.",
-"cards":[
-{"title":"Caviar Kaspia","kicker":"Чёрная эмаль и золото","text":"Лиможский фарфор, чёрная эмаль, декор тонким золотом и латунная застёжка. Традиционная форма матрёшки переосмыслена как коллекционный сервировочный объект.","image":"https://caviarkaspia.com/cdn/shop/products/12_2048x2048.png?v=1666515608","alt":"Чёрные матрёшки Caviar Kaspia с золотым декором","source":"https://caviarkaspia.com/products/matriochka-olga","sourceLabel":"Смотреть объект"},
-{"title":"Kaspia × Hôtel de Crillon","kicker":"Белая эмаль и золото","text":"Светлая палитра, белая эмаль и тонкий золотой декор. Сдержанное прочтение традиционной формы в коллаборации двух домов.","image":"https://www.journalduluxe.fr/files/carviar-kaspia-hotel-crillon_f34504752121490a21a2f57b0a1a235d.png","alt":"Белый фарфоровый сервировочный объект Caviar Kaspia и Hôtel de Crillon с золотыми деталями","source":"https://www.gourmandisedeluxe.com/en/matriochka-alexandra-kaspia-hotel-crillon/","sourceLabel":"Смотреть коллаборацию"},
-{"title":"Fabergé","kicker":"Эмаль и драгоценные материалы","text":"Гильошированная эмаль, золото и драгоценный камень. Ювелирная детализация формирует характер коллекционного объекта.","image":"https://scdn.speedsize.com/6bdb001b-47f1-4cc2-a1b1-adfc73758d8b/www.faberge.com/cdn/shop/files/Limited_Edition_Guilloch_Enamel_Twin_Flower_Surprise_Egg_Objet_Closed.jpg?v=1739547030&width=1946","alt":"Объект Fabergé с зелёной гильошированной эмалью и золотом","source":"https://www.faberge.com/products/twin-flower-egg-objet-3423","sourceLabel":"Смотреть объект"},
-{"title":"Elsa Peretti for Tiffany","kicker":"Серебро и пластика формы","text":"Серебро и органичная скульптурная пластика. Пример ценности материала, выразительного силуэта и тактильного впечатления.","image":"https://media.tiffany.com/is/image/Tiffany/EcomBrowseM/-elsa-perettithumbprint-bowl-28884796_923261_ED.jpg?defaultImage=NoImageAvailableInternal","alt":"Серебряная чаша Thumbprint Bowl дизайна Elsa Peretti для Tiffany","source":"https://www.tiffany.ca/home-designs/shop/elsa-peretti-home/","sourceLabel":"Смотреть коллекцию"}
-],
-"note":"Ориентир для Caviar Objects: узнаваемая форма, драгоценные материалы и качество исполнения на уровне коллекционного предмета."
-},
-{
-"type":"blanks","nav":"Заготовки","eyebrow":"02 / ИСХОДНЫЕ ФОРМЫ","theme":"paper",
-"title":"Берём деревянные заготовки",
-"intro":"На первом этапе работаем с тем, что уже доступно: деревянными корпусами матрёшки и неваляшки. Проверяем исходную геометрию, стыки и возможности установки декоративных элементов.",
-"cards":[
-{"title":"Матрёшка","kicker":"Точёная деревянная основа","text":"Подбираем наборы разного размера и количества фигур. Проверяем точность стыков, свободное вложение элементов и запас поверхности под декор.","image":"https://1001zagotovka.ru/image/cache/catalog/0-0/0013/0775-530x530.jpg","alt":"Набор неокрашенных деревянных заготовок матрёшек","source":"https://1001zagotovka.ru/derevyannie-zagotovki-matreshek/zagotovka-matreshki-10-ti-kukolnaya-1.html","sourceLabel":"Пример заготовки","specs":["Липа","Наборы 3 и 5 фигур","Разные размеры"]},
-{"title":"Неваляшка","kicker":"Деревянная основа","text":"Оцениваем форму корпуса и конструкцию основания. После установки декора важно сохранить центр тяжести, устойчивое качание и работу звукового механизма, если он предусмотрен.","image":"https://cs2.livemaster.ru/storage/2e/45/353ea6b9569a393446868a9fb6tf--materialy-dlya-tvorchestva-nevalyashka-muzykalnaya-10-sm-dere.jpg","alt":"Неокрашенная деревянная заготовка музыкальной неваляшки","source":"https://www.livemaster.ru/item/51366436-materialy-dlya-tvorchestva-nevalyashka-muzykalnaya-10-sm-dere","sourceLabel":"Пример заготовки","specs":["Дерево","Проверка баланса","Сохранение механики"]}
-],
-"note":"Ориентир первой закупки: 15–20 заготовок разных размеров для тестирования. Точный состав партии определим после осмотра образцов."
-},
-{
-"type":"technologies","nav":"Технологии","eyebrow":"03 / ПРОИЗВОДСТВЕННЫЕ КОМПЕТЕНЦИИ","theme":"wine",
-"title":"Определяем технологии кастомизации",
-"intro":"Сопоставляем производственные компетенции Caviar с особенностями объёмных деревянных изделий. Приоритеты взяты из предварительного обсуждения и требуют проверки на тестовых образцах.",
-"technologies":[
-{"name":"Позолоченные рельефные накладки","priority":"Высокий"},
-{"name":"Ювелирная эмаль на подходящей основе","priority":"Высокий"},
-{"name":"Инкрустация камнями","priority":"Высокий"},
-{"name":"Лазерная гравировка металлических деталей","priority":"Высокий"},
-{"name":"Гальваническая металлизация заготовки","priority":"Высокий"},
-{"name":"Натуральная кожа","priority":"Средний"},
-{"name":"Кованый карбон","priority":"Средний"},
-{"name":"Художественная роспись","priority":"Средний"}
-],
-"asideTitle":"Главная технологическая задача",
-"asideText":"Перенести опыт работы с преимущественно плоскими поверхностями смартфонов на объёмную форму. Проверить крепления, адгезию покрытий, стойкость отделки и контакт декора с соседними деталями.",
-"note":"Изготовление корпуса из серебра, золота или другого металла рассматриваем отдельным производственным подходом на следующем этапе."
-},
-{
-"type":"methods","nav":"Корпуса","eyebrow":"04 / СПОСОБЫ ПРОИЗВОДСТВА","theme":"paper2",
-"title":"Три способа изготовления корпуса",
-"intro":"Три производственных маршрута: от кастомизации готовой основы до собственной геометрии и полностью металлического исполнения.",
-"approaches":[
-{"number":"01","title":"Кастомизация готовой заготовки","text":"Используем готовую деревянную основу на старте. На неё устанавливаются металлические накладки, камни и декоративные вставки. В перспективе возможна работа и с пластиковой основой.","note":"Самый доступный путь к первым физическим образцам.","image":"https://1001zagotovka.ru/image/cache/catalog/0-0/0013/0775-530x530.jpg","alt":"Готовые деревянные заготовки матрёшек","source":"https://1001zagotovka.ru/derevyannie-zagotovki-matreshek/zagotovka-matreshki-10-ti-kukolnaya-1.html","sourceLabel":"Пример деревянной основы"},
-{"number":"02","title":"3D-печать и металлизация","text":"Создаём CAD-модель, печатаем корпус, обрабатываем поверхность и наносим металлическое покрытие. Метод позволяет задавать собственную геометрию, рельеф и посадочные места.","note":"Проверить качество поверхности, адгезию и износостойкость покрытия.","image":"https://storage.googleapis.com/prusa3d-content-prod-14e8-wordpress-blog-prod/2024/02/68093b53-dsc_4277-scaled.jpg","alt":"Детали после 3D-печати и меднения","source":"https://blog.prusa3d.com/how-hard-can-electroplating-3d-prints-be_92939/","sourceLabel":"Пример металлизации 3D-печати"},
-{"number":"03","title":"Собственный металлический корпус","text":"Изготавливаем полые детали из латуни, серебра, золота или другого металла. Ротационная вытяжка подходит для осесимметричных форм, литьё рассматриваем для сложного рельефа.","note":"Потребуются разработка стыков и внутренней конструкции, а для неваляшки также интеграция противовеса.","image":"https://toledometalspinning.com/assets/uploads/2025/02/brass1.jpg","alt":"Формование латунной детали на токарном оборудовании","source":"https://toledometalspinning.com/markets/construction","sourceLabel":"Пример ротационной вытяжки"}
-],
-"note":"Собственный корпус из серебра и золота относится ко второму этапу разработки. Конкретный способ зависит от геометрии, конструкции и требований к изделию."
-}
-]
-}</script>
+<script id="initial" type="application/json">{"revision":"caviar-atelier03","slides":[{"type":"references","nav":"Аналоги","eyebrow":"01 / ИССЛЕДОВАНИЕ","theme":"dark","title":"Смотрим люксовые аналоги","intro":"Изучаем, как традиционные формы и узнаваемые предметы становятся коллекционными объектами благодаря материалам, ювелирной отделке и качеству исполнения.","cards":[{"title":"Caviar Kaspia × Maison Carpenet","kicker":"Фарфор Лиможа, чёрная эмаль и золото","text":"Коллекция матрёшек-презентеров создана Caviar Kaspia совместно с Maison Carpenet по дизайну Georges Riu. Ручная отделка чёрной эмалью, тонким золотым декором и позолоченной латунной застёжкой. Для Hôtel de Crillon была выпущена отдельная бело-золотая версия.","image":"https://caviarkaspia.com/cdn/shop/products/9.png?v=1666515542","alt":"Матрёшка Alexandra от Caviar Kaspia и Maison Carpenet, чёрная эмаль и золотой декор","source":"https://caviarkaspia.com/products/matriochka-alexandra","sourceLabel":"Смотреть матрёшку","source2":"https://www.gourmandisedeluxe.com/en/matriochka-alexandra-kaspia-hotel-crillon/","sourceLabel2":"Версия для Hôtel de Crillon"},{"title":"Fabergé","kicker":"Эмаль и драгоценные материалы","text":"Гильошированная эмаль, золото и драгоценный камень. Ювелирная детализация формирует характер коллекционного объекта.","image":"https://scdn.speedsize.com/6bdb001b-47f1-4cc2-a1b1-adfc73758d8b/www.faberge.com/cdn/shop/files/Limited_Edition_Guilloch_Enamel_Twin_Flower_Surprise_Egg_Objet_Closed.jpg?v=1739547030&width=1946","alt":"Объект Fabergé с зелёной гильошированной эмалью и золотом","source":"https://www.faberge.com/products/twin-flower-egg-objet-3423","sourceLabel":"Смотреть объект"},{"title":"Elsa Peretti for Tiffany","kicker":"Серебро и пластика формы","text":"Серебро и органичная скульптурная пластика. Пример ценности материала, выразительного силуэта и тактильного впечатления.","image":"https://media.tiffany.com/is/image/Tiffany/EcomBrowseM/-elsa-perettithumbprint-bowl-28884796_923261_ED.jpg?defaultImage=NoImageAvailableInternal","alt":"Серебряная чаша Thumbprint Bowl дизайна Elsa Peretti для Tiffany","source":"https://www.tiffany.ca/home-designs/shop/elsa-peretti-home/","sourceLabel":"Смотреть коллекцию"}],"note":"Ориентир для Caviar: узнаваемая форма, драгоценные материалы и качество исполнения на уровне коллекционного предмета."},{"type":"blanks","nav":"Заготовки","eyebrow":"02 / ИСХОДНЫЕ ФОРМЫ","theme":"paper","title":"Берём деревянные заготовки","intro":"На первом этапе работаем с тем, что уже доступно: деревянными корпусами матрёшки и неваляшки. Проверяем исходную геометрию, стыки и возможности установки декоративных элементов.","cards":[{"title":"Матрёшка","kicker":"Точёная деревянная основа","text":"Подбираем наборы разного размера и количества фигур. Проверяем точность стыков, свободное вложение элементов и запас поверхности под декор.","image":"https://1001zagotovka.ru/image/cache/catalog/0-0/0013/0775-530x530.jpg","alt":"Набор неокрашенных деревянных заготовок матрёшек","source":"https://1001zagotovka.ru/derevyannie-zagotovki-matreshek/zagotovka-matreshki-10-ti-kukolnaya-1.html","sourceLabel":"Пример заготовки","specs":["Липа","Наборы 3 и 5 фигур","Разные размеры"]},{"title":"Неваляшка","kicker":"Деревянная основа","text":"Оцениваем форму корпуса и конструкцию основания. После установки декора важно сохранить центр тяжести, устойчивое качание и работу звукового механизма, если он предусмотрен.","image":"https://cs2.livemaster.ru/storage/2e/45/353ea6b9569a393446868a9fb6tf--materialy-dlya-tvorchestva-nevalyashka-muzykalnaya-10-sm-dere.jpg","alt":"Неокрашенная деревянная заготовка музыкальной неваляшки","source":"https://www.livemaster.ru/item/51366436-materialy-dlya-tvorchestva-nevalyashka-muzykalnaya-10-sm-dere","sourceLabel":"Пример заготовки","specs":["Дерево","Проверка баланса","Сохранение механики"]}],"note":"Ориентир первой закупки: 15–20 заготовок разных размеров для тестирования. Точный состав партии определим после осмотра образцов."},{"type":"technologies","nav":"Технологии","eyebrow":"03 / ПРОИЗВОДСТВЕННЫЕ КОМПЕТЕНЦИИ","theme":"wine","title":"Определяем технологии кастомизации","intro":"Сопоставляем производственные компетенции Caviar с особенностями объёмных деревянных изделий. Приоритеты взяты из предварительного обсуждения и требуют проверки на тестовых образцах.","technologies":[{"name":"Позолоченные рельефные накладки","priority":"Высокий"},{"name":"Ювелирная эмаль на подходящей основе","priority":"Высокий"},{"name":"Инкрустация камнями","priority":"Высокий"},{"name":"Лазерная гравировка металлических деталей","priority":"Высокий"},{"name":"Гальваническая металлизация заготовки","priority":"Высокий"},{"name":"Натуральная кожа","priority":"Средний"},{"name":"Кованый карбон","priority":"Средний"},{"name":"Художественная роспись","priority":"Средний"}],"asideTitle":"Главная технологическая задача","asideText":"Перенести опыт работы с преимущественно плоскими поверхностями смартфонов на объёмную форму. Проверить крепления, адгезию покрытий, стойкость отделки и контакт декора с соседними деталями.","note":"Изготовление корпуса из серебра, золота или другого металла рассматриваем отдельным производственным подходом на следующем этапе."},{"type":"methods","nav":"Корпуса","eyebrow":"04 / СПОСОБЫ ПРОИЗВОДСТВА","theme":"paper2","title":"Три способа изготовления корпуса","intro":"Три производственных маршрута: от кастомизации готовой основы до собственной геометрии и полностью металлического исполнения.","approaches":[{"number":"01","title":"Кастомизация готовой заготовки","text":"Используем готовую деревянную основу на старте. На неё устанавливаются металлические накладки, камни и декоративные вставки. В перспективе возможна работа и с пластиковой основой.","note":"Самый доступный путь к первым физическим образцам.","image":"https://1001zagotovka.ru/image/cache/catalog/0-0/0013/0775-530x530.jpg","alt":"Готовые деревянные заготовки матрёшек","source":"https://1001zagotovka.ru/derevyannie-zagotovki-matreshek/zagotovka-matreshki-10-ti-kukolnaya-1.html","sourceLabel":"Пример деревянной основы"},{"number":"02","title":"3D-печать и металлизация","text":"Создаём CAD-модель, печатаем корпус, обрабатываем поверхность и наносим металлическое покрытие. Метод позволяет задавать собственную геометрию, рельеф и посадочные места.","note":"Проверить качество поверхности, адгезию и износостойкость покрытия.","image":"https://storage.googleapis.com/prusa3d-content-prod-14e8-wordpress-blog-prod/2024/02/68093b53-dsc_4277-scaled.jpg","alt":"Детали после 3D-печати и меднения","source":"https://blog.prusa3d.com/how-hard-can-electroplating-3d-prints-be_92939/","sourceLabel":"Пример металлизации 3D-печати"},{"number":"03","title":"Собственный металлический корпус","text":"Изготавливаем полые детали из латуни, серебра, золота или другого металла. Ротационная вытяжка подходит для осесимметричных форм, литьё рассматриваем для сложного рельефа.","note":"Потребуются разработка стыков и внутренней конструкции, а для неваляшки также интеграция противовеса.","image":"https://toledometalspinning.com/assets/uploads/2025/02/brass1.jpg","alt":"Формование латунной детали на токарном оборудовании","source":"https://toledometalspinning.com/markets/construction","sourceLabel":"Пример ротационной вытяжки"}],"note":"Собственный корпус из серебра и золота относится ко второму этапу разработки. Конкретный способ зависит от геометрии, конструкции и требований к изделию."}]}</script>
 <script>
 'use strict';
 const $=function(s,root){return (root||document).querySelector(s)};
 const $$=function(s,root){return Array.from((root||document).querySelectorAll(s))};
 const initial=JSON.parse($('#initial').textContent);
-const storageKey='caviar-objects:atelier02';
+const storageKey='caviar:atelier03';
 const clone=function(value){return JSON.parse(JSON.stringify(value))};
 let slides=clone(initial.slides);
 let editing=0;
@@ -204,10 +149,13 @@ function imageMarkup(item,extraClass){
  return '<figure class="'+(extraClass||'')+'"><img loading="lazy" src="'+esc(item.image)+'" alt="'+esc(item.alt||item.title||'')+'"></figure>';
 }
 function sourceMarkup(item){
- return item.source?'<a class="source-link" href="'+esc(item.source)+'" target="_blank" rel="noopener noreferrer">'+esc(item.sourceLabel||'Источник')+'</a>':'';
+ let links='';
+ if(item.source)links+='<a class="source-link" href="'+esc(item.source)+'" target="_blank" rel="noopener noreferrer">'+esc(item.sourceLabel||'Источник')+'</a>';
+ if(item.source2)links+=' <a class="source-link" href="'+esc(item.source2)+'" target="_blank" rel="noopener noreferrer">'+esc(item.sourceLabel2||'Дополнительный источник')+'</a>';
+ return links;
 }
 function footerMarkup(index){
- return '<div class="slide-footer"><span>CAVIAR OBJECTS · РАБОЧИЙ МАТЕРИАЛ</span><span>'+String(index+1).padStart(2,'0')+' / 04</span></div>';
+ return '<div class="slide-footer"><span>CAVIAR · РАБОЧИЙ МАТЕРИАЛ</span><span>'+String(index+1).padStart(2,'0')+' / 04</span></div>';
 }
 function headerMarkup(s,index){
  return '<div class="eyebrow">'+esc(s.eyebrow)+'</div><div class="head"><h1>'+esc(s.title)+'</h1><p class="intro">'+esc(s.intro)+'</p></div>';
@@ -235,7 +183,7 @@ function renderSlide(index){
  }
  if(s.type==='methods'){
   body='<div class="methods-grid">'+s.approaches.map(function(item){
-   return '<article class="method-card">'+imageMarkup(item,'')+'<div class="method-top"><span>Способ '+esc(item.number)+'</span><span>Caviar Objects</span></div><h3>'+esc(item.title)+'</h3><p>'+esc(item.text)+'</p><div class="method-note">'+esc(item.note)+'</div>'+sourceMarkup(item)+'</article>';
+   return '<article class="method-card">'+imageMarkup(item,'')+'<div class="method-top"><span>Способ '+esc(item.number)+'</span><span>Caviar</span></div><h3>'+esc(item.title)+'</h3><p>'+esc(item.text)+'</p><div class="method-note">'+esc(item.note)+'</div>'+sourceMarkup(item)+'</article>';
   }).join('')+'</div>';
  }
  section.innerHTML='<div class="slide-inner">'+headerMarkup(s,index)+body+'<div class="note">'+esc(s.note)+'</div>'+footerMarkup(index)+'</div>';
